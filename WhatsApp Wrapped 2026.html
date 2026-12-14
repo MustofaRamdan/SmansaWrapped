@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>WhatsApp Wrapped 2026</title>
+<meta name="claude:search" content="Slide interaktif ala Spotify Wrapped untuk grup WhatsApp mabar tahun 2026. Tap untuk ganti slide: total pesan, member paling aktif, jam ramai, kata dan emoji favorit, ajakan vs alasan batal, media, dan gelar akhir tahun squad. Hanya angka, kata, dan emoji.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#16110d;--cream:#fff6e6;font-family:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;box-sizing:border-box}
+*{box-sizing:inherit;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:#16110d;overflow:hidden}
+#app{position:fixed;inset:0;max-width:480px;margin:0 auto;background:var(--bg,#16110d);color:var(--fg,var(--ink));transition:background .35s;user-select:none;touch-action:manipulation;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+#bars{position:absolute;top:calc(env(safe-area-inset-top,0px) + 10px);left:12px;right:12px;display:flex;gap:4px;z-index:3}
+#bars i{flex:1;height:3px;border-radius:2px;background:currentColor;opacity:.25}
+#bars i.on{opacity:1}
+#stage{position:absolute;inset:0;padding:48px 24px 40px;display:flex;flex-direction:column;justify-content:center;gap:16px;overflow:hidden}
+h1,h2{font-weight:800;line-height:.95;letter-spacing:-.03em}
+h1{font-size:clamp(46px,16vw,72px)}
+h2{font-size:clamp(30px,10vw,44px)}
+.big{font-size:clamp(64px,26vw,128px);font-weight:800;line-height:.9;letter-spacing:-.05em}
+.mid{font-size:clamp(36px,12vw,56px);font-weight:800;line-height:1;letter-spacing:-.03em}
+p,.s{font-size:18px;line-height:1.3;font-weight:500}
+.s{font-size:14px;opacity:.75}
+.row{display:grid;grid-template-columns:84px 1fr auto;align-items:center;gap:10px;font-weight:800;font-size:17px}
+.row small{font-weight:500;font-size:13px;opacity:.8}
+.bar{height:22px;border-radius:11px;background:rgba(0,0,0,.14);overflow:hidden}
+.bar b{display:block;height:100%;width:0;background:var(--ac);border-radius:11px;transition:width .8s cubic-bezier(.2,.8,.2,1)}
+.hrs{display:flex;align-items:flex-end;gap:2px;height:150px}
+.hrs b{flex:1;background:var(--ac);border-radius:3px 3px 0 0;height:0;transition:height .8s cubic-bezier(.2,.8,.2,1);opacity:.45}
+.hrs b.pk{opacity:1}
+.ax{display:flex;justify-content:space-between;font-size:12px;opacity:.7;font-weight:500}
+.chip{display:inline-block;padding:6px 12px;border-radius:99px;background:var(--ac);color:var(--bg);font-weight:800;font-size:15px}
+.kw{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.kw div{padding:10px 12px;border-radius:14px;background:rgba(0,0,0,.14);font-weight:800;font-size:20px;display:flex;justify-content:space-between;align-items:baseline}
+.kw span{font-size:13px;font-weight:500;opacity:.8}
+.emo{display:flex;align-items:center;gap:14px;font-weight:800;font-size:20px}
+.emo em{font-style:normal;font-size:42px;width:56px;text-align:center}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.vs div{border-radius:20px;padding:16px 14px;background:rgba(0,0,0,.14)}
+.vs .mid{margin:6px 0}
+#hint{position:absolute;bottom:calc(env(safe-area-inset-bottom,0px) + 12px);left:0;right:0;text-align:center;font-size:12px;opacity:.6}
+.blob{position:absolute;border-radius:50%;background:var(--ac);opacity:.2;pointer-events:none;transition:background .35s}
+.b1{width:260px;height:260px;top:-60px;right:-80px;animation:fl1 9s ease-in-out infinite alternate}
+.b2{width:200px;height:200px;bottom:-50px;left:-70px;animation:fl2 11s ease-in-out infinite alternate}
+@keyframes fl1{to{transform:translate(-40px,60px) scale(1.15)}}
+@keyframes fl2{to{transform:translate(50px,-70px) scale(.9)}}
+#stage>*{animation:rise .6s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0)*.09s)}
+@keyframes rise{from{opacity:0;transform:translateY(28px)}}
+#stage>h1{animation:slam .9s cubic-bezier(.2,1.5,.4,1) both;animation-delay:calc(var(--i,0)*.09s)}
+@keyframes slam{from{opacity:0;transform:scale(.6) rotate(-6deg)}}
+.big,.mid{font-variant-numeric:tabular-nums}
+.emo em{display:inline-block;animation:pop .8s cubic-bezier(.3,1.8,.5,1) both;animation-delay:calc(var(--i,0)*.12s + .25s)}
+@keyframes pop{from{opacity:0;transform:scale(0) rotate(-30deg)}}
+.kw div{animation:pop .5s cubic-bezier(.3,1.6,.5,1) both}
+.vs>div:first-child{animation:fromL .7s cubic-bezier(.2,.9,.3,1) .2s both}
+.vs>div:last-child{animation:fromR .7s cubic-bezier(.2,.9,.3,1) .35s both}
+@keyframes fromL{from{opacity:0;transform:translateX(-80px) rotate(-4deg)}}
+@keyframes fromR{from{opacity:0;transform:translateX(80px) rotate(4deg)}}
+.row .bar b{transition-delay:calc(var(--i,0)*.1s + .25s)}
+.hrs b.pk{transform-origin:bottom;animation:glow .8s 1.3s ease-in-out infinite alternate}
+@keyframes glow{to{filter:brightness(1.35);transform:scaleY(1.04)}}
+#fx{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:4}
+#fx i{position:absolute;left:50%;top:55%;width:10px;height:16px;border-radius:2px;animation:conf 1.8s cubic-bezier(.2,.7,.3,1) forwards}
+@keyframes conf{100%{transform:translate(var(--dx),var(--dy)) rotate(var(--r));opacity:0}}
+#fx u{position:absolute;bottom:-60px;text-decoration:none;animation:rs 4.5s linear forwards}
+@keyframes rs{to{transform:translateY(-110vh) rotate(25deg)}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark}}
+</style>
+</head>
+<body>
+<div id="app"><div class="blob b1"></div><div class="blob b2"></div><div id="bars"></div><div id="stage"></div><div id="fx"></div><div id="hint">tap kanan = lanjut, tap kiri = balik</div></div>
+<script>
+const D={
+ total:15036,days:348,active:301,topDay:["17 Februari",248],
+ mem:[["Akmal",2954],["Awaang",2588],["Karl’z",2526],["Fajar",2273],["Aldi",2184],["Ramdan",2033],["Sin",331]],
+ hour:[579,315,270,262,199,204,174,255,289,420,406,497,657,727,380,681,611,1106,1581,1774,1298,959,731,661],
+ dow:[["Sen",1407],["Sel",1919],["Rab",2092],["Kam",2112],["Jum",2350],["Sab",2768],["Min",2388]],
+ words:[["main",269],["dc",255],["ajg",137],["maen",135],["gas",128],["ninja",103],["inpo",98],["login",90],["hoax",88],["begal",77]],
+ emo:[["😭",47],["😃",39],["😔",21],["⭐",21],["🙏",16]],
+ ajak:664,batal:274,
+ ajakW:[["yu",220],["gas",128],["login",90],["log",68],["yuk",59]],
+ batalW:[["tidur",68],["nanti/nnti",99],["ntar",26],["besok",25],["sibuk",17]],
+ raja:[["Awaang",62],["Aldi",39],["Ramdan",31],["Akmal",29],["Karl’z",25]],
+ rw:[["login",90],["bentar",65],["otw",53],["update",3]],
+ media:1081,medU:[["Karl’z",318],["Akmal",163],["Ramdan",162],["Fajar",142],["Aldi",130]]
+};
+const f=n=>n.toLocaleString("id-ID"),pc=(a,b)=>(a/b*100).toLocaleString("id-ID",{maximumFractionDigits:1})+"%";
+const rows=(a,max,fmt)=>a.map(([n,v])=>`<div class="row"><span>${n}</span><div class="bar"><b data-w="${v/max*100}"></b></div><span>${fmt?fmt(v):f(v)}</span></div>`).join("");
+const S=[
+ {bg:"#2b1fd6",fg:"#fff6e6",ac:"#ffd23f",h:()=>`<p>Grup mabar kalian, 1 Januari sampai 14 Desember</p><h1>WhatsApp Wrapped 2026</h1><p>Siap lihat seberapa berisik kalian tahun ini?</p>`},
+ {bg:"#ffd23f",fg:"#16110d",ac:"#2b1fd6",h:()=>`<p>Total pesan tahun ini</p><div class="big" data-n="${D.total}">0</div><p>Rata-rata <b>${(D.total/D.days).toFixed(1).replace(".",",")}</b> pesan per hari. Grup ini aktif di <b>${D.active}</b> dari ${D.days} hari.</p><p class="s">Hari terheboh: ${D.topDay[0]}, ${D.topDay[1]} pesan.</p>`},
+ {bg:"#ff5a36",fg:"#16110d",ac:"#fff6e6",h:()=>`<h2>MVP Chatting</h2><p><b>${D.mem[0][0]}</b> juara dengan ${pc(D.mem[0][1],D.total)} dari semua pesan.</p>${rows(D.mem,D.mem[0][1],v=>pc(v,D.total))}`},
+ {bg:"#16110d",fg:"#fff6e6",ac:"#ff8fb8",h:()=>{const mx=Math.max(...D.hour);const dm=Math.max(...D.dow.map(x=>x[1]));return `<h2>Jam Kalong dan Push Rank</h2><p>Grup paling hidup jam <b>19.00</b> (${f(D.hour[19])} pesan) dan hari <b>Sabtu</b> (${f(2768)} pesan).</p><div class="hrs">${D.hour.map((v,i)=>`<b class="${i==19?"pk":""}" style="transition-delay:${i*30}ms" data-h="${v/mx*100}"></b>`).join("")}</div><div class="ax"><span>00</span><span>06</span><span>12</span><span>18</span><span>23</span></div><p class="s">Jam 17.00 sampai 20.59 menyumbang ${pc(5759,D.total)} dari seluruh chat. Tengah malam (22.00 sampai 03.59) tetap ${pc(2818,D.total)}.</p><div class="ax">${D.dow.map(([d,v])=>`<span>${d}<br>${f(v)}</span>`).join("")}</div>`}},
+ {bg:"#00a88f",fg:"#16110d",ac:"#fff6e6",h:()=>`<h2>Kamus Bahasa Mabar</h2><p>10 kata paling sering muncul</p><div class="kw">${D.words.map(([w,v],i)=>`<div>${w}<span>${f(v)}x</span></div>`).join("")}</div>`},
+ {bg:"#ff8fb8",fg:"#16110d",ac:"#2b1fd6",h:()=>`<h2>Emoji Paling Favorit</h2><p>Top 5 emoji tahun ini</p>${D.emo.map(([e,v],i)=>`<div class="emo"><em>${e}</em><span>${f(v)}x${i==0?" (juara)":""}</span></div>`).join("")}`},
+ {bg:"#5b1a8a",fg:"#fff6e6",ac:"#ffd23f",h:()=>`<h2>Si Paling Ngajak vs Paling Wacana</h2><div class="vs"><div><span class="s">Ajakan</span><div class="mid" data-n="${D.ajak}">0</div><span class="s">yu, gas, login, yuk, ayo, on</span></div><div><span class="s">Alasan</span><div class="mid" data-n="${D.batal}">0</div><span class="s">tidur, nanti, besok, sibuk, skip</span></div></div><p>Ajakan menang <b>${(D.ajak/D.batal).toFixed(1).replace(".",",")}x</b> lipat. Paling sering ngajak: <b>Awaang</b> (235x). Paling sering cari alasan: <b>Karl’z</b> (65x).</p>`},
+ {bg:"#fff6e6",fg:"#16110d",ac:"#ff5a36",h:()=>`<h2>Raja Login Bentar</h2><p><b>Awaang</b> naik tahta dengan ${D.raja[0][1]} kali pakai kata login, otw, bentar, dan update.</p>${rows(D.raja,D.raja[0][1],v=>v+"x")}<p class="s">${D.rw.map(([w,v])=>w+" "+v+"x").join(", ")}</p>`},
+ {bg:"#3ddc97",fg:"#16110d",ac:"#16110d",h:()=>`<h2>Admin Stiker dan Clip Momen</h2><div class="big" data-n="${D.media}">0</div><p>media (foto, video, stiker) dikirim tahun ini. Kontributor terbanyak: <b>Karl’z</b> dengan ${D.medU[0][1]} (${pc(D.medU[0][1],D.media)}).</p>${rows(D.medU,D.medU[0][1])}<p class="s">Export WhatsApp tidak membedakan foto, video, dan stiker.</p>`},
+ {bg:"#2b1fd6",fg:"#fff6e6",ac:"#ff8fb8",h:()=>`<h2>AFK dan Tukang Ghosting</h2><p>Paling jarang muncul: <b>Sin</b></p><div class="big" data-n="${331/D.total*100}" data-d="1" data-s="%">0</div><p>Cuma 331 pesan sepanjang tahun. Satu dari tiap 45 pesan grup.</p><p class="s">Rata-rata kurang dari 1 pesan per hari, sementara grup 43 per hari. Member yang baru gabung atau cuma muncul sebentar tidak dihitung.</p>`},
+ {bg:"#ffd23f",fg:"#16110d",ac:"#16110d",h:()=>`<p>Gelar Squad 2026</p><h1>Pasukan Gas Magrib</h1><p>Karena ${f(D.total)} pesan, dan paling ramai jam 19.00.</p><p>Karena ajakan (${D.ajak}) mengalahkan alasan batal (${D.batal}) dengan skor ${(D.ajak/D.batal).toFixed(1).replace(".",",")} banding 1.</p><p>Karena Sabtu selalu jadi hari terheboh, dan ${f(D.media)} media jadi saksinya.</p><p class="s">Sampai jumpa di Wrapped 2027.</p>`}
+];
+const bars=document.getElementById("bars"),st=document.getElementById("stage"),app=document.getElementById("app");
+bars.innerHTML=S.map(()=>"<i></i>").join("");
+let i=0;const fx=document.getElementById("fx");
+function anim(){
+ [...st.children].forEach((c,k)=>c.style.setProperty("--i",k));
+ st.querySelectorAll(".kw div").forEach((e,k)=>e.style.animationDelay=(.3+k*.08)+"s");
+ st.querySelectorAll("[data-n]").forEach(e=>{const n=+e.dataset.n,d=+(e.dataset.d||0),sf=e.dataset.s||"",t0=performance.now()+250;
+  const tick=t=>{const p=Math.min(1,Math.max(0,(t-t0)/1200)),v=n*(1-Math.pow(1-p,3));e.textContent=v.toLocaleString("id-ID",{minimumFractionDigits:d,maximumFractionDigits:d})+sf;if(p<1&&e.isConnected)requestAnimationFrame(tick)};requestAnimationFrame(tick)});
+ fx.innerHTML="";
+ if(i==S.length-1){const c=["#2b1fd6","#ff5a36","#ff8fb8","#00a88f","#fff6e6","#5b1a8a"];for(let k=0;k<60;k++){const a=Math.random()*Math.PI*2,r=120+Math.random()*220,e=document.createElement("i");e.style.cssText=`background:${c[k%6]};--dx:${Math.cos(a)*r}px;--dy:${Math.sin(a)*r-60}px;--r:${Math.random()*720-360}deg;animation-delay:${Math.random()*.3}s`;fx.appendChild(e)}}
+ if(i==5){for(let k=0;k<14;k++){const e=document.createElement("u");e.textContent=D.emo[0][0];e.style.cssText=`left:${Math.random()*92}%;animation-delay:${k*.35}s;font-size:${24+Math.random()*28}px`;fx.appendChild(e)}}
+}
+function show(n){
+ i=Math.max(0,Math.min(S.length-1,n));const s=S[i];
+ app.style.setProperty("--bg",s.bg);app.style.setProperty("--fg",s.fg);app.style.setProperty("--ac",s.ac);
+ [...bars.children].forEach((b,k)=>b.classList.toggle("on",k<=i));
+ st.innerHTML=s.h();anim();
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{
+  st.querySelectorAll("[data-w]").forEach(e=>e.style.width=e.dataset.w+"%");
+  st.querySelectorAll("[data-h]").forEach(e=>e.style.height=e.dataset.h+"%");
+ }));
+}
+app.addEventListener("click",e=>{const x=e.clientX-app.getBoundingClientRect().left;show(x<app.clientWidth*.33?i-1:i+1)});
+addEventListener("keydown",e=>{if(e.key=="ArrowRight"||e.key==" ")show(i+1);if(e.key=="ArrowLeft")show(i-1)});
+let sx=null;app.addEventListener("touchstart",e=>sx=e.touches[0].clientX,{passive:true});
+show(0);
+</script>
+</body>
+</html>
